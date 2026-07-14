@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAN Share</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LAN TEMP SHARE</p>
+        <h1>局域网临时共享页</h1>
+        <p class="subtitle">消息和文件只在本次运行有效，服务关闭后自动清空。</p>
+      </div>
+    </section>
+
+    <section class="panel auth-panel">
+      <label for="nicknameInput">昵称</label>
+      <div class="row">
+        <input id="nicknameInput" type="text" maxlength="20" placeholder="输入昵称">
+        <button id="connectBtn" type="button">进入房间</button>
+      </div>
+      <p id="limitHint" class="hint"></p>
+    </section>
+
+    <section class="workspace">
+      <section class="panel message-panel">
+        <div class="panel-head">
+          <h2>消息流</h2>
+          <span id="statusBadge" class="status offline">未连接</span>
+        </div>
+        <div id="messageList" class="message-list"></div>
+        <form id="messageForm" class="composer">
+          <textarea id="messageInput" maxlength="500" placeholder="输入消息" disabled></textarea>
+          <button id="sendBtn" type="submit" disabled>发送</button>
+        </form>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel upload-panel">
+          <div class="panel-head">
+            <h2>文件发送</h2>
+          </div>
+          <form id="uploadForm" class="upload-form">
+            <input id="fileInput" type="file" disabled>
+            <button id="uploadBtn" type="submit" disabled>上传文件</button>
+          </form>
+          <p id="uploadHint" class="hint"></p>
+        </section>
+
+        <section class="panel user-panel">
+          <div class="panel-head">
+            <h2>在线用户</h2>
+          </div>
+          <ul id="userList" class="user-list"></ul>
+        </section>
+      </aside>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

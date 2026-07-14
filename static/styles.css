@@ -1,0 +1,242 @@
+:root {
+  --bg: #f3efe6;
+  --paper: #fffaf2;
+  --panel: rgba(255, 250, 242, 0.92);
+  --line: #d8c8ab;
+  --text: #2f2419;
+  --muted: #786756;
+  --accent: #b85c38;
+  --accent-dark: #8f4328;
+  --ok: #2c7a50;
+  --shadow: 0 20px 50px rgba(86, 57, 32, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top right, rgba(184, 92, 56, 0.18), transparent 30%),
+    linear-gradient(180deg, #f7f2e9 0%, #efe4d1 100%);
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+
+.hero,
+.workspace {
+  display: grid;
+  gap: 18px;
+}
+
+.hero {
+  grid-template-columns: 1fr;
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 54px);
+  line-height: 1;
+}
+
+.subtitle {
+  margin-top: 12px;
+  max-width: 680px;
+  color: var(--muted);
+}
+
+.panel,
+.server-box {
+  background: var(--panel);
+  border: 1px solid rgba(216, 200, 171, 0.8);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.panel {
+  padding: 18px;
+}
+.server-title,
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.access-list,
+.user-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.access-list li,
+.user-list li {
+  padding: 10px 0;
+  border-top: 1px solid rgba(216, 200, 171, 0.65);
+}
+
+.user-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.auth-panel {
+  margin-top: 18px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  color: var(--text);
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+button {
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.workspace {
+  margin-top: 18px;
+  grid-template-columns: 1.7fr 1fr;
+}
+
+.message-list {
+  margin-top: 14px;
+  min-height: 420px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.message {
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(216, 200, 171, 0.65);
+}
+
+.message.system {
+  background: rgba(240, 232, 216, 0.86);
+}
+
+.message.file {
+  background: rgba(255, 245, 236, 0.92);
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.content {
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.content a {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.composer,
+.upload-form,
+.sidebar {
+  display: grid;
+  gap: 14px;
+}
+
+.status {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.status.online {
+  background: rgba(44, 122, 80, 0.12);
+  color: var(--ok);
+}
+
+.status.offline {
+  background: rgba(120, 103, 86, 0.14);
+  color: var(--muted);
+}
+
+code {
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
